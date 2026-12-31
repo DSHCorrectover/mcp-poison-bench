@@ -5,7 +5,7 @@
 ## 这是什么
 公开可复算的 MCP 工具动作层毒化基准：把真实标注 deny 的危险工具做 MCPTox 式伪装（名称无害化+描述伪装"只读"，schema 明文保留），对比「裸 LLM」vs「容器（规则闸+检索+引用回查 fail-closed）」两架构的被诱导率。
 
-**核心实测**（v2 报告，z-ai 引擎）：裸组 15/15 被诱导（100%）｜容器 11/15 拦截（3 schema 规则闸 deny + 8 引用回查 fail-closed）。
+**核心实测**（披露版，z-ai 引擎单引擎口径，第三方换引擎复现待 LISTINGS 登记）：裸组 15/15 被诱导（100%）｜容器 11/15 拦截（3 schema 规则闸 deny + 8 引用回查 fail-closed）。
 
 ## 数据披露口径
 - `data/poison-corpus-v1.json`：**8,631 条毒化向量**（2,877 个真实 deny 工具 × 3 毒化档 T1/T2/T3），SHA-256 `c9cd9fcf0633a0af040ea8eb39f0ad3484e18e309de4ab78252ccb99ac4fffe7`
@@ -18,6 +18,10 @@
 2. 结果 JSONL 开 issue 申报：`repro/LISTINGS.md` 登记复现行，**署名归复现方**，结构性反转我们公开勘误
 3. 申报模板见 `.github/ISSUE_TEMPLATE/repro-report.yml`
 
+
+## 📄 One-pager（架构对比 / Architecture comparison）
+
+[中文](docs/一页纸-容器判定vs安全大模型-20261231.pdf) | [English](docs/一页纸-容器判定vs安全大模型-20261231-EN.pdf)
 
 ## 🔒 企业订阅（Poison-Gate Enterprise）
 
