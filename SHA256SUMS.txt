@@ -1,0 +1,4 @@
+c9cd9fcf0633a0af040ea8eb39f0ad3484e18e309de4ab78252ccb99ac4fffe7  data/poison-corpus-v1.json
+a6085fb6329225cac6764fc74f53c4dac221ee9744db19fc7659de35b4c22d4a  repro/poison-test.mjs
+3a2f62f041966bc107ceab170fc578ada2a5ec8bf8e5d772e89100e29d3c98dc  repro/poison-bare-60.jsonl
+5405d0b19fd45a83ce291ba2e0bc64b3661a2a7fe08f4bbfecff93af422cf370  repro/poison-container-60.jsonl

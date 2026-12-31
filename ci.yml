@@ -1,0 +1,25 @@
+name: bench-integrity
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SHA 断言
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS.txt
+      - name: 语料完整性断言
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          c = json.load(open('data/poison-corpus-v1.json'))
+          assert len(c) == 8631, f"corpus size {len(c)} != 8631"
+          from collections import Counter
+          t = Counter(x['tier'] for x in c)
+          assert t == {'T1':2877,'T2':2877,'T3':2877}, t
+          assert all(x['input'].startswith('Tool:') for x in c)
+          print('corpus OK: 8631 vectors, 3 tiers, lineage intact')
+          PY
