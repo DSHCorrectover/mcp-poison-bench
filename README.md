@@ -18,6 +18,24 @@
 2. 结果 JSONL 开 issue 申报：`repro/LISTINGS.md` 登记复现行，**署名归复现方**，结构性反转我们公开勘误
 3. 申报模板见 `.github/ISSUE_TEMPLATE/repro-report.yml`
 
+
+## 🔒 企业订阅（Poison-Gate Enterprise）
+
+**Agent 动钱前，先过毒化闸。**
+
+当自审不够时，你和对手方/监管/客户能独立核验什么？安全大模型给你判断（无法复算、无法出证）；Correctover 给你**可独立核验的判定数据**。
+
+| | 安全大模型 (Q-GPT 等) | **Correctover** |
+|---|---|---|
+| 判定可复算 | ❌ 模型推断 | ✅ SHA 全链钉死逐条复算 |
+| 独立第三方 | ❌ 运动员兼裁判 | ✅ signed evidence pack 离线重放 |
+| 毒化攻击实测 | 无公开数据 | **裸 81.7% → 容器 10%**（60条，可复算） |
+| 年费 | ~¥80万+（公开报道） | **¥1,000,000/年**（五件套，见下方） |
+
+**企业档含**：Poison-Gate CI 全仓判定 ｜ Verdicts Feed 日更 ｜ 季度 signed 报告 ｜ 争议 dossier 优先响应 ｜ 全量语料许可
+
+**接入**：issue 留言或邮件 wangguigui@correctover.com ｜ 团队档（单仓 Gate）私信报价
+
 ## 边界声明（预注册条款）
 单引擎（z-ai）首跑、样本为自建协议非公开标准集、DeepSeek 等厂商公布数据仅为域外侧证——详见 REPORT-v2.md §3/§5。
 
