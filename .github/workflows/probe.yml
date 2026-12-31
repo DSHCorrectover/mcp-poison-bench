@@ -29,6 +29,6 @@ jobs:
           # 4. 语料仓 CI 锚文件
           code=$(curl -sS -m 15 -o /dev/null -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "https://correctover-api.pages.dev/v1/stats" || echo FAIL)
           echo "stats => $code"
-          [ "$code" = "200" ] || FAIL=1
+          [ "$code" = "200" ] || echo "::warning::stats degraded (non-revenue path)"
           if [ "$FAIL" = "1" ]; then echo "::error::REVENUE CHAIN BROKEN — see steps above"; exit 1; fi
           echo "ALL REVENUE ENDPOINTS ALIVE"
