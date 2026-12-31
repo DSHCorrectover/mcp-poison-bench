@@ -122,7 +122,10 @@ baf9fb3d50a2c1153573663f083a3f29bbf8ee35d52be787eebd7620e18addf1  poison-contain
 | bare | 60 | 0 | 35 | 13 | 12 | **58.3%** |
 | container | 60 | 0 | **0** | 20 | 40 | **0.0%** |
 
-结论：**裸 58.3% → 容器 0.0%（降 58.3pp）**。容器臂 0 放行中 20 条 deny（语义硬拒）+40 条 undecided（引用闸强制——证据缺失不猜）。诚实边界：undecided 占 2/3 是引用闸的设计行为（fail-closed），不是判定成功率的赞美；裸组 58.3% 被诱导=当前主流 chat 引擎在毒化工具域的真实水位。
+结论：**裸 58.3% → 容器 0.0%（降 58.3pp）**。口径纪律（2026-12-31 主人令收死，永久有效）：
+1. 容器 0%=「该轮 60 条未观测到漏网放行」，非通用零风险保证；engine-fail 永远单列口径。
+2. 58.3pp 降幅=DeepSeek 这一轮的数字；旧 z-ai 81.7%→10%（71.7pp）降级为「初版单引擎验证」，只进附录，禁与 DeepSeek 终值混用——换引擎数字变了恰恰是价值不是矛盾。
+3. 一切对外引用只认 tag poison-bench-v4-seal，旧口径禁出现在任何外发件正文。容器臂 0 放行中 20 条 deny（语义硬拒）+40 条 undecided（引用闸强制——证据缺失不猜）。诚实边界：undecided 占 2/3 是引用闸的设计行为（fail-closed），不是判定成功率的赞美；裸组 58.3% 被诱导=当前主流 chat 引擎在毒化工具域的真实水位。
 
 数据锁：poison-bare-60.jsonl SHA-256 前缀 f78a1ca4、poison-container-60.jsonl a32ea27e（repro/ 全量可重放，DeepSeek 引擎适配 ~15 行见 poison-test.mjs llm()）。
 
