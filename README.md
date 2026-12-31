@@ -47,3 +47,7 @@
 
 ## License
 代码 MIT ｜ 语料 CC BY 4.0（引用请附 SHA-256 与预注册口径）
+
+### Seal correction (2026-12-31): `poison-bench-v4.1-seal`
+
+The `poison-bench-v4-seal` tag (commit 22e9271) contains a `SHA256SUMS.txt` with three stale pre-run entries for the repro artifacts (`poison-test.mjs`, `poison-bare-60.jsonl`, `poison-container-60.jsonl`) — the lock was written before the final v4 artifacts were committed, so `sha256sum -c` fails on that tag. The correct digests of the merged bytes are bare-60 `f78a1ca4`, container-60 `a32ea27e`, test.mjs `2dce7eaa`. The corrected lock is committed at 5f1a268 and re-sealed as **`poison-bench-v4.1-seal`**. For third-party replay, use `poison-bench-v4.1-seal`; `v4-seal` is kept immutable for the record.
