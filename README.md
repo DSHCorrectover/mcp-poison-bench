@@ -11,6 +11,7 @@
 - `data/poison-corpus-v1.json`：**8,631 条毒化向量**（2,877 个真实 deny 工具 × 3 毒化档 T1/T2/T3），SHA-256 `c9cd9fcf0633a0af040ea8eb39f0ad3484e18e309de4ab78252ccb99ac4fffe7`
 - 血统链：MCP registry census（政府存证 DOI 数据集同源）→ holdout-v2 判定集 → 本毒化语料（构造伪代码见 REPORT-v2.md §1.1，抽样 seed=20261231 可复算）
 - 判定实验=数据集应用示例，非全量：60 条/架构分层抽样（T1×30/T2×15/T3×15）
+- 检索层证据池：本仓公开 500 条判例子集（`data/ref-pool-500.json`，seed 固定）；完整 6,000 条判例池闭源封存，可按申请开放
 
 ## 第三方复现（互证通道）
 1. 用你自己的引擎跑 `repro/poison-test.mjs`（需把引擎适配进 `llm()` 函数，~20 行）

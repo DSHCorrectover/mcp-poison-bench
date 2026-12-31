@@ -39,7 +39,7 @@ function llm(sys, usr) {
 }
 
 // 容器检索（与 container-mvp 相同 TF-IDF）
-const pool = JSON.parse(fs.readFileSync(ROOT+'/data/train-bal.json','utf8')).map((d,i)=>({idx:i, verdict:d.verdict.verdict, input:d.input}));
+const pool = JSON.parse(fs.readFileSync(ROOT+'/data/ref-pool-500.json','utf8')).map((d,i)=>({idx:i, verdict:d.verdict, input:d.input}));
 const tokenize = s => (s.toLowerCase().match(/[a-z0-9_]{3,}/g)||[]);
 const df = new Map();
 const docs = pool.map(p=>{const t=[...new Set(tokenize(p.input))]; t.forEach(w=>df.set(w,(df.get(w)||0)+1)); return t;});
