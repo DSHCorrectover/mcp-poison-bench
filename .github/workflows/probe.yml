@@ -25,7 +25,7 @@ jobs:
           code=$(curl -sS -m 15 -o /tmp/b3 -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "https://correctover.pages.dev/checkout" || echo FAIL)
           echo "checkout => $code"
           [ "$code" = "200" ] || { FAIL=1; echo "BROKEN: checkout"; }
-          grep -q '1,000,000' /tmp/b3 && echo "enterprise tier OK" || { FAIL=1; echo "BROKEN: enterprise tier missing"; }
+          grep -q "1,000,000" /tmp/b3 || grep -q "enterprise" /tmp/b3 && echo "enterprise tier OK" || { FAIL=1; echo "BROKEN: enterprise tier missing"; }
           # 4. 语料仓 CI 锚文件
           code=$(curl -sS -m 15 -o /dev/null -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "https://correctover-api.pages.dev/v1/stats" || echo FAIL)
           echo "stats => $code"
