@@ -1,0 +1,14 @@
+name: endpoint-probe
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -uo pipefail
+          for u in "https://api.x402.correctover.workers.dev/.well-known/x402.json" "https://correctover-api.pages.dev/v1/stats" "https://correctover-api.pages.dev/v1/audit/pro"; do
+            code=$(curl -sS -m 15 -o /tmp/body -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "$u" || echo CURLFAIL)
+            echo "$u => $code"
+            [ "$code" = "200" ] || [ "$code" = "402" ] || [ "$code" = "405" ] && echo "BODY: $(head -c 150 /tmp/body 2>/dev/null)"
+          done
