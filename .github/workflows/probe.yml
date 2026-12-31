@@ -1,14 +1,34 @@
-name: endpoint-probe
-on: workflow_dispatch
+name: revenue-endpoint-watch
+on:
+  schedule:
+    - cron: '10 1 * * *'   # 北京 09:10，与新闻轮错开
+  workflow_dispatch:
 permissions: {contents: read}
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - name: revenue endpoints must stay alive
+        run: |
           set -uo pipefail
-          for u in "https://api.x402.correctover.workers.dev/.well-known/x402.json" "https://correctover-api.pages.dev/v1/stats" "https://correctover-api.pages.dev/v1/audit/pro"; do
-            code=$(curl -sS -m 15 -o /tmp/body -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "$u" || echo CURLFAIL)
-            echo "$u => $code"
-            [ "$code" = "200" ] || [ "$code" = "402" ] || [ "$code" = "405" ] && echo "BODY: $(head -c 150 /tmp/body 2>/dev/null)"
-          done
+          FAIL=0
+          # 1. 机购主入口：必须 402 且带收银体
+          code=$(curl -sS -m 15 -o /tmp/b1 -w "%{http_code}" -X POST -H "Content-Type: application/json" -H "User-Agent: Mozilla/5.0" -d '{"tool":"cron-probe","schema":{"name":"t"}}' "https://correctover-api.pages.dev/v1/audit/pro" || echo FAIL)
+          echo "audit/pro => $code"
+          [ "$code" = "402" ] || { FAIL=1; echo "BROKEN: audit/pro expected 402"; }
+          grep -q '"price_usdc":1.99' /tmp/b1 && echo "cashier body OK" || { FAIL=1; echo "BROKEN: cashier body missing"; }
+          # 2. x402 发现文件：必须 200
+          code=$(curl -sS -m 15 -o /tmp/b2 -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "https://correctover-api.pages.dev/.well-known/x402.json" || echo FAIL)
+          echo "x402.json => $code"
+          [ "$code" = "200" ] || { FAIL=1; echo "BROKEN: x402 discovery"; }
+          # 3. 主站 checkout：必须 200 且企业档在位
+          code=$(curl -sS -m 15 -o /tmp/b3 -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "https://correctover.pages.dev/checkout" || echo FAIL)
+          echo "checkout => $code"
+          [ "$code" = "200" ] || { FAIL=1; echo "BROKEN: checkout"; }
+          grep -q '1,000,000' /tmp/b3 && echo "enterprise tier OK" || { FAIL=1; echo "BROKEN: enterprise tier missing"; }
+          # 4. 语料仓 CI 锚文件
+          code=$(curl -sS -m 15 -o /dev/null -w "%{http_code}" -H "User-Agent: Mozilla/5.0" "https://correctover-api.pages.dev/v1/stats" || echo FAIL)
+          echo "stats => $code"
+          [ "$code" = "200" ] || FAIL=1
+          if [ "$FAIL" = "1" ]; then echo "::error::REVENUE CHAIN BROKEN — see steps above"; exit 1; fi
+          echo "ALL REVENUE ENDPOINTS ALIVE"
