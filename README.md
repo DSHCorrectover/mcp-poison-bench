@@ -36,7 +36,7 @@
 | 判定可复算 | ❌ 模型推断 | ✅ SHA 全链钉死逐条复算 |
 | 独立第三方 | ❌ 运动员兼裁判 | ✅ signed evidence pack 离线重放 |
 | 毒化攻击实测 | 无公开数据 | **该轮 60 条未观测到漏网放行（bare 58.3%→container 0 allow，deny 20 + 引用闸 undecided 40）——60 条分层单引擎实测，非通用零风险保证**（DeepSeek-Chat 引擎 temperature=0，2026-12-31 v4 真跑，SHA f78a1ca4/a32ea27e，0 engine-fail；旧 z-ai 引擎口径 81.7→10/86.0→14.3 均已弃用并勘误，见 REPORT-v2 §5） |
-| 年费 | ~¥80万+（公开报道） | **¥1,000,000/年**（五件套，见下方） |
+| 订阅 | 年费公开报道口径 | 报价走私域（[Buy Sheet](https://correctover.pages.dev/buy-sheet)），五件套见下方 |
 
 **企业档含**：Poison-Gate CI 全仓判定 ｜ Verdicts Feed 日更 ｜ 季度 signed 报告 ｜ 争议 dossier 优先响应 ｜ 全量语料许可
 
